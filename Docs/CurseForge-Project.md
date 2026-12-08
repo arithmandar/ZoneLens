@@ -9,6 +9,7 @@ also works while viewing a zone's own map.
 ## Features
 
 - Displays suggested levels in a tooltip as you hover over a zone.
+- Colors each level according to its difficulty relative to your character.
 - Uses the zone names provided by your game client.
 - Uses the game's level range when available, with fallback ranges for
   original-world zones, Zephras Isle, and Riverglades.
