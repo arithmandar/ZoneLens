@@ -22,6 +22,8 @@ zeroes, so the addon falls back to approximate ranges for original-world zones,
 Zephras Isle, and Riverglades. These are guides, not guaranteed creature or
 quest levels. Cities and zones without reliable range data show no level
 tooltip; Shen'dralas and Mount Hyjal are not currently in the fallback table.
+Each end of the range uses the game's difficulty color for that level relative
+to your character's current level.
 
 - Original-world ranges: [Warcraft Wiki: Zones by level (original)](https://warcraft.wiki.gg/wiki/Zones_by_level_(original)).
 - Forever zones: [Zephras Isle](https://warcraft.wiki.gg/wiki/Zephras_Isle) and [Riverglades](https://warcraft.wiki.gg/wiki/Riverglades).

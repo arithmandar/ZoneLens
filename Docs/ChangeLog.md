@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.1.0
+
+- Color each level in the suggested range by its difficulty relative to the
+  player's current level.
+
 ## v1.0.0
 
 - Initial release of Zone Lens for WoW Forever.

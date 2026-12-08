@@ -14,6 +14,15 @@ local function GetLevels(mapID)
     end
 end
 
+local function ColorLevel(level)
+    local color = GetQuestDifficultyColor(level)
+    return string.format("|cff%02x%02x%02x%d|r",
+        math.floor(color.r * 255 + 0.5),
+        math.floor(color.g * 255 + 0.5),
+        math.floor(color.b * 255 + 0.5),
+        level)
+end
+
 local function InitializeMap()
     local map = WorldMapFrame
     local tooltip = CreateFrame("GameTooltip", "ZoneLensTooltip", map, "GameTooltipTemplate")
@@ -47,7 +56,11 @@ local function InitializeMap()
 
         tooltip:SetOwner(map, "ANCHOR_CURSOR")
         tooltip:SetText(info.name)
-        tooltip:AddLine(LEVEL .. " " .. (minimum == maximum and tostring(minimum) or minimum .. "-" .. maximum), 1, 0.82, 0)
+        local levels = ColorLevel(minimum)
+        if minimum ~= maximum then
+            levels = levels .. "-" .. ColorLevel(maximum)
+        end
+        tooltip:AddLine(LEVEL .. " " .. levels, 1, 0.82, 0)
         tooltip:Show()
     end)
 

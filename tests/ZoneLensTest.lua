@@ -25,6 +25,16 @@ end
 
 Enum = { UIMapType = { Zone = 3, Continent = 2 } }
 LEVEL = "Level"
+local playerLevel = 40
+function GetQuestDifficultyColor(level)
+    if level < playerLevel then
+        return { r = 0.5, g = 0.5, b = 0.5 }
+    elseif level > playerLevel then
+        return { r = 1, g = 0, b = 0 }
+    end
+    return { r = 1, g = 1, b = 0 }
+end
+
 local hovered, clientMin, clientMax
 C_Map = {
     GetMapInfoAtPosition = function(mapID, x, y)
@@ -42,11 +52,11 @@ function map:GetNormalizedCursorPosition() return 0.25, 0.75 end
 map.mapID = 12
 
 local addon = {}
-assert(loadfile("Core/ZoneData.lua"))("ZoneLens", addon)
+assert(loadfile("Core/Data.lua"))("ZoneLens", addon)
 
 -- Exercise the load-on-demand path and make sure unrelated loads do nothing.
 WorldMapFrame = nil
-assert(loadfile("Core/ZoneLens.lua"))("ZoneLens", addon)
+assert(loadfile("Core/Core.lua"))("ZoneLens", addon)
 local loader = frames[1]
 loader.scripts.OnEvent(loader, "ADDON_LOADED", "OtherAddon")
 assert(#frames == 1 and loader.registeredEvent == "ADDON_LOADED")
@@ -63,22 +73,27 @@ end
 hovered = { mapID = 1429, mapType = 3, name = "Elwynn Forest" }
 clientMin, clientMax = 0, 0
 tick()
-assert(tooltip.shown and tooltip.title == "Elwynn Forest" and tooltip.line == "Level 1-10")
+assert(tooltip.shown and tooltip.title == "Elwynn Forest" and tooltip.line == "Level |cff8080801|r-|cff80808010|r")
 assert(tooltip.owner == map and tooltip.anchor == "ANCHOR_CURSOR")
 
 hovered = { mapID = 2548, mapType = 3, name = "Riverglades" }
 tick()
-assert(tooltip.shown and tooltip.title == "Riverglades" and tooltip.line == "Level 35-45")
+assert(tooltip.shown and tooltip.title == "Riverglades" and tooltip.line == "Level |cff80808035|r-|cffff000045|r")
+
+playerLevel = 35
+tick()
+assert(tooltip.line == "Level |cffffff0035|r-|cffff000045|r")
+playerLevel = 40
 
 clientMin, clientMax = 36, 44
 tick()
-assert(tooltip.line == "Level 36-44")
+assert(tooltip.line == "Level |cff80808036|r-|cffff000044|r")
 clientMin, clientMax = 60, 60
 tick()
-assert(tooltip.line == "Level 60")
+assert(tooltip.line == "Level |cffff000060|r")
 clientMin, clientMax = 50, 20
 tick()
-assert(tooltip.line == "Level 35-45")
+assert(tooltip.line == "Level |cff80808035|r-|cffff000045|r")
 
 clientMin, clientMax = 0, 0
 hovered = { mapID = 99999, mapType = 3, name = "Unknown" }
@@ -110,10 +125,10 @@ assert(not tooltip.shown)
 frames = {}
 map.mapID = 12
 C_Map.GetMapLevels = nil
-assert(loadfile("Core/ZoneLens.lua"))("ZoneLens", addon)
+assert(loadfile("Core/Core.lua"))("ZoneLens", addon)
 assert(#frames == 2)
 tooltip, updater = frames[1], frames[2]
 tick()
-assert(tooltip.shown and tooltip.line == "Level 1-10")
+assert(tooltip.shown and tooltip.line == "Level |cff8080801|r-|cff80808010|r")
 
 print("ZoneLens tests passed")
