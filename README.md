@@ -1,0 +1,33 @@
+# Zone Lens
+
+A lightweight WoW Forever addon that shows a zone's suggested level range when
+you hover over it on Blizzard's world map. It also works when viewing a zone map
+itself. The name comes from the game and is localized by the client.
+
+## Installation
+
+Copy this folder as `ZoneLens` to
+`World of Warcraft\_forever_\Interface\AddOns\ZoneLens`, with
+`ZoneLens.toc` directly inside it. If you installed the earlier `ZoneLevels`
+folder, remove it to avoid loading both copies. Restart the game or run
+`/reload`, open the world map, and hover over a zone.
+
+The interface number targets Forever 1.60.1. If your client has a newer build,
+the addon may need an updated interface number in the TOC.
+
+## Level ranges
+
+The addon uses the client's range when available. Forever currently may return
+zeroes, so the addon falls back to approximate ranges for original-world zones,
+Zephras Isle, and Riverglades. These are guides, not guaranteed creature or
+quest levels. Cities and zones without reliable range data show no level
+tooltip; Shen'dralas and Mount Hyjal are not currently in the fallback table.
+
+- Original-world ranges: [Warcraft Wiki: Zones by level (original)](https://warcraft.wiki.gg/wiki/Zones_by_level_(original)).
+- Forever zones: [Zephras Isle](https://warcraft.wiki.gg/wiki/Zephras_Isle) and [Riverglades](https://warcraft.wiki.gg/wiki/Riverglades).
+- Map IDs: [OpenMap Forever level data](https://github.com/openmap-world/openmap/blob/main/OpenMap/Data/Forever/Levels.lua).
+
+## Development
+
+Run `lua tests\ZoneLensTest.lua` from the addon folder. The tests mock the
+WoW UI; an in-game check is still needed for actual map behavior and layout.

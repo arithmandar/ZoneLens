@@ -1,0 +1,16 @@
+package-as: ZoneLens
+
+manual-changelog:
+    filename: Docs/ChangeLog.md
+    markup-type: markdown
+    
+enable-nolib-creation: no
+
+externals:
+
+ignore:
+    - Images/PSD
+    - Annotations.lua
+    - tests
+    - Docs/CurseForge-Project.md
+    - README.md

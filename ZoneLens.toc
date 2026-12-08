@@ -1,0 +1,42 @@
+## Interface: 16001
+## Title: Zone Lens
+## Title-deDE: Gebietslupe
+## Title-esES: Lupa de zonas
+## Title-esMX: Lupa de zonas
+## Title-frFR: Loupe des zones
+## Title-itIT: Lente delle zone
+## Title-koKR: 지역 돋보기
+## Title-ptBR: Lupa de Zonas
+## Title-ruRU: Лупа зон
+## Title-zhCN: 区域透镜
+## Title-zhTW: 區域透鏡
+## Notes: Shows suggested zone levels on the world map.
+## Notes-deDE: Zeigt empfohlene Gebietsstufen auf der Weltkarte an.
+## Notes-esES: Muestra los niveles recomendados de las zonas en el mapa del mundo.
+## Notes-esMX: Muestra los niveles recomendados de las zonas en el mapa del mundo.
+## Notes-frFR: Affiche les niveaux recommandés des zones sur la carte du monde.
+## Notes-itIT: Mostra i livelli consigliati delle zone sulla mappa del mondo.
+## Notes-koKR: 세계 지도에 지역별 권장 레벨을 표시합니다.
+## Notes-ptBR: Mostra os níveis recomendados das zonas no mapa-múndi.
+## Notes-ruRU: Показывает рекомендуемые уровни зон на карте мира.
+## Notes-zhCN: 在世界地图上显示区域的建议等级。
+## Notes-zhTW: 在世界地圖上顯示區域的建議等級。
+## Version: @project-version@
+## Author: arith
+## IconTexture: Interface\Addons\ZoneLens\Images\ZoneLens
+## Category: Map
+## Category-deDE: Karte
+## Category-esES: Mapa
+## Category-esMX: Mapa
+## Category-frFR: Carte
+## Category-itIT: Mappa
+## Category-koKR: 지도
+## Category-ptBR: Mapa
+## Category-ruRU: Карта
+## Category-zhCN: 地图
+## Category-zhTW: 地圖
+## X-Date: @project-date-iso@
+## X-Curse-Project-ID: 1860674
+
+Core\Core.lua
+Core\Data.lua
