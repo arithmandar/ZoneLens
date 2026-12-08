@@ -31,3 +31,9 @@ tooltip; Shen'dralas and Mount Hyjal are not currently in the fallback table.
 
 Run `lua tests\ZoneLensTest.lua` from the addon folder. The tests mock the
 WoW UI; an in-game check is still needed for actual map behavior and layout.
+
+## License
+
+Zone Lens is licensed under the GNU General Public License, version 2 or
+any later version (GPL-2.0-or-later). See [LICENSE](LICENSE) and
+[NOTICE](NOTICE).

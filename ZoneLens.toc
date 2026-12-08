@@ -23,6 +23,7 @@
 ## Notes-zhTW: 在世界地圖上顯示區域的建議等級。
 ## Version: @project-version@
 ## Author: arith
+## X-License: GPL-2.0-or-later
 ## IconTexture: Interface\Addons\ZoneLens\Images\ZoneLens
 ## Category: Map
 ## Category-deDE: Karte
