@@ -73,8 +73,51 @@ function map:GetMapID() return self.mapID end
 function map:GetNormalizedCursorPosition() return 0.25, 0.75 end
 map.mapID = 12
 
-local addon = {}
-assert(loadfile("Core/Locales.lua"))("ZoneLens", addon)
+local localeFiles = {}
+local localeManifestLoaded = false
+for line in io.lines("ZoneLens.toc") do
+    if line == "Locales\\Locales.xml" then
+        localeManifestLoaded = true
+    elseif line == "Core\\Core.lua" then
+        assert(localeManifestLoaded)
+    end
+end
+assert(localeManifestLoaded)
+local separator = package.config:sub(1, 1)
+for line in io.lines("Locales" .. separator .. "Locales.xml") do
+    local file = line:match('<Script%s+file="([^"]+)"%s*/>')
+    if file then
+        localeFiles[#localeFiles + 1] = "Locales" .. separator .. file
+    end
+end
+
+local function loadLocales(locale)
+    if locale then
+        GetLocale = function() return locale end
+    else
+        GetLocale = nil
+    end
+    local localizedAddon = {}
+    for _, file in ipairs(localeFiles) do
+        assert(loadfile(file))("ZoneLens", localizedAddon)
+    end
+    return localizedAddon
+end
+
+local fishingNames = {
+    enUS = "Fishing", deDE = "Angeln", esES = "Pesca", esMX = "Pesca",
+    frFR = "Pêche", itIT = "Pesca", koKR = "낚시", ptBR = "Pesca",
+    ruRU = "Рыбная ловля", zhCN = "钓鱼", zhTW = "釣魚",
+}
+for locale, fishing in pairs(fishingNames) do
+    local localizedAddon = loadLocales(locale)
+    assert(localizedAddon.L.FISHING == fishing, locale)
+    assert(localizedAddon.L.HARDER_WATERS:format("300"):find("300", 1, true), locale)
+    localizedAddon.L.FISHING = nil
+    assert(localizedAddon.L.FISHING == "Fishing", locale)
+end
+assert(loadLocales("unknown").L.FISHING == "Fishing")
+local addon = loadLocales()
 assert(loadfile("Core/Data.lua"))("ZoneLens", addon)
 
 -- Exercise the load-on-demand path and make sure unrelated loads do nothing.

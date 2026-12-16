@@ -72,6 +72,10 @@ data yet. Riverglades still shows Skinning from its level range.
 
 ## Development
 
+Translations are in `Locales`, one file per locale, loaded through
+`Locales/Locales.xml`. `enUS.lua` provides the fallback strings and must load
+before the other locale files.
+
 Run `lua tests\ZoneLensTest.lua` from the addon folder with Lua 5.1. The tests mock the
 WoW UI; an in-game check is still needed for actual map behavior and layout.
 
