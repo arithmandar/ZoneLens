@@ -1,8 +1,20 @@
 # Zone Lens
 
 A lightweight WoW Forever addon that shows a zone's suggested level range and
-gathering skill requirements when you hover over it on Blizzard's world map. It also works when viewing a zone map
-itself. The name comes from the game and is localized by the client.
+gathering skill requirements when you hover over it on Blizzard's world map.
+It also works when viewing a zone map itself. The name comes from the game and
+is localized by the client.
+
+For example, hovering over Stranglethorn Vale shows:
+
+```text
+Stranglethorn Vale
+Level 30-45
+Herbalism 85-210
+Mining 65-230
+Skinning 150-225
+Fishing 130-225 (some waters: 300)
+```
 
 ## Installation
 
@@ -60,7 +72,7 @@ data yet. Riverglades still shows Skinning from its level range.
 
 ## Development
 
-Run `lua tests\ZoneLensTest.lua` from the addon folder. The tests mock the
+Run `lua tests\ZoneLensTest.lua` from the addon folder with Lua 5.1. The tests mock the
 WoW UI; an in-game check is still needed for actual map behavior and layout.
 
 ## License

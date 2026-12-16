@@ -1,15 +1,20 @@
 # Changelog
 
-## v1.2.0 - Dec. 17, 2026
+## v1.3.0 - Dec. 17, 2026
 
-- Show the skill needed for each gathering profession in the zone tooltip:
-  Herbalism and Mining from the herbs and veins in the zone, Skinning from
-  the zone's level range, and Fishing from the zone's water.
+- Show the skill needed for each gathering profession below the level range:
+  - Herbalism and Mining: the lowest and highest herb or ore vein in the zone.
+  - Skinning: worked out from the zone's level range.
+  - Fishing: the skill needed to fish there and the skill at which fish no
+    longer get away.
 - Note harder Fishing waters within a zone, such as Jaguero Isle, Jademir
   Lake and parts of Azshara.
-- Show capital cities' Fishing requirement even though they have no level
-  range.
-- Color each value green or red against your effective skill.
+- Show a tooltip for capital cities with their Fishing requirement, even
+  though they have no level range.
+- Color each skill value green or red against your effective skill,
+  including tool, lure and gear bonuses.
+- Localize the profession names in all supported languages, and mention
+  gathering skills in the addon description.
 
 ## v1.1.0 - Dec. 08, 2026
 
