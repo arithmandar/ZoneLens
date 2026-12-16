@@ -23,6 +23,49 @@ local function ColorLevel(level)
         level)
 end
 
+local FISHING_SKILL_LINE = 356
+
+-- Returns the player's Fishing skill including pole, lure and gear bonuses,
+-- or nil if the character has not learned Fishing.
+local function GetFishingSkill()
+    if GetProfessions and GetProfessionInfo then
+        local fishing = select(4, GetProfessions())
+        if fishing then
+            local _, _, rank, _, _, _, skillLine, modifier = GetProfessionInfo(fishing)
+            if rank and (skillLine == nil or skillLine == FISHING_SKILL_LINE) then
+                return rank + (modifier or 0)
+            end
+        end
+    end
+
+    if GetNumSkillLines and GetSkillLineInfo then
+        local fishingName = PROFESSIONS_FISHING or addon.L.FISHING
+        for index = 1, GetNumSkillLines() do
+            local name, isHeader, _, rank, _, modifier = GetSkillLineInfo(index)
+            if not isHeader and name == fishingName then
+                return rank + (modifier or 0)
+            end
+        end
+    end
+end
+
+local function ColorFishing(required, skill)
+    if not skill then
+        return tostring(required)
+    end
+    return string.format(skill >= required and "|cff40c040%d|r" or "|cffff2020%d|r", required)
+end
+
+local function FishingLine(fishing)
+    local skill = GetFishingSkill()
+    local line = (PROFESSIONS_FISHING or addon.L.FISHING) .. " "
+        .. ColorFishing(fishing[1], skill) .. "-" .. ColorFishing(fishing[2], skill)
+    if fishing[3] then
+        line = line .. addon.L.HARDER_WATERS:format(ColorFishing(fishing[3], skill))
+    end
+    return line
+end
+
 local function InitializeMap()
     local map = WorldMapFrame
     local tooltip = CreateFrame("GameTooltip", "ZoneLensTooltip", map, "GameTooltipTemplate")
@@ -49,18 +92,24 @@ local function InitializeMap()
         end
 
         local minimum, maximum = GetLevels(info.mapID)
-        if not minimum then
+        local fishing = addon.zoneFishing[info.mapID]
+        if not minimum and not fishing then
             tooltip:Hide()
             return
         end
 
         tooltip:SetOwner(map, "ANCHOR_CURSOR")
         tooltip:SetText(info.name)
-        local levels = ColorLevel(minimum)
-        if minimum ~= maximum then
-            levels = levels .. "-" .. ColorLevel(maximum)
+        if minimum then
+            local levels = ColorLevel(minimum)
+            if minimum ~= maximum then
+                levels = levels .. "-" .. ColorLevel(maximum)
+            end
+            tooltip:AddLine(LEVEL .. " " .. levels, 1, 0.82, 0)
         end
-        tooltip:AddLine(LEVEL .. " " .. levels, 1, 0.82, 0)
+        if fishing then
+            tooltip:AddLine(FishingLine(fishing), 1, 0.82, 0)
+        end
         tooltip:Show()
     end)
 

@@ -39,5 +39,6 @@
 ## X-Date: @project-date-iso@
 ## X-Curse-Project-ID: 1860674
 
+Core\Locales.lua
 Core\Core.lua
 Core\Data.lua

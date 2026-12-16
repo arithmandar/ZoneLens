@@ -1,6 +1,7 @@
 # Zone Lens
 
-See a zone's suggested level range without leaving the world map.
+See a zone's suggested level range and Fishing requirement without leaving
+the world map.
 
 Zone Lens is a lightweight addon for **WoW Forever**. Hover over a zone on
 Blizzard's built-in world map to see its name and suggested level range. It
@@ -10,6 +11,8 @@ also works while viewing a zone's own map.
 
 - Displays suggested levels in a tooltip as you hover over a zone.
 - Colors each level according to its difficulty relative to your character.
+- Shows the Fishing skill needed in each zone and capital city, colored
+  against your current Fishing skill.
 - Uses the zone names provided by your game client.
 - Uses the game's level range when available, with fallback ranges for
   original-world zones, Zephras Isle, and Riverglades.

@@ -8,8 +8,11 @@ local function newFrame()
         self.registeredEvent = nil
     end
     function frame:SetOwner(owner, anchor) self.owner, self.anchor = owner, anchor end
-    function frame:SetText(text) self.title = text end
-    function frame:AddLine(text) self.line = text end
+    function frame:SetText(text) self.title, self.lines, self.line = text, {}, nil end
+    function frame:AddLine(text)
+        self.lines[#self.lines + 1] = text
+        self.line = self.line or text
+    end
     function frame:Show() self.shown = true end
     function frame:Hide() self.shown = false end
     return frame
@@ -35,6 +38,18 @@ function GetQuestDifficultyColor(level)
     return { r = 1, g = 1, b = 0 }
 end
 
+-- Fishing skill mocks; nil means the character has not learned Fishing.
+local fishingRank, fishingModifier
+function GetProfessions()
+    if fishingRank then
+        return nil, nil, nil, 4, nil
+    end
+end
+function GetProfessionInfo(index)
+    assert(index == 4)
+    return "Fishing", 136245, fishingRank, 300, 0, 0, 356, fishingModifier
+end
+
 local hovered, clientMin, clientMax
 C_Map = {
     GetMapInfoAtPosition = function(mapID, x, y)
@@ -52,6 +67,7 @@ function map:GetNormalizedCursorPosition() return 0.25, 0.75 end
 map.mapID = 12
 
 local addon = {}
+assert(loadfile("Core/Locales.lua"))("ZoneLens", addon)
 assert(loadfile("Core/Data.lua"))("ZoneLens", addon)
 
 -- Exercise the load-on-demand path and make sure unrelated loads do nothing.
@@ -75,10 +91,33 @@ clientMin, clientMax = 0, 0
 tick()
 assert(tooltip.shown and tooltip.title == "Elwynn Forest" and tooltip.line == "Level |cff8080801|r-|cff80808010|r")
 assert(tooltip.owner == map and tooltip.anchor == "ANCHOR_CURSOR")
+assert(tooltip.lines[2] == "Fishing 1-25")
+
+-- Fishing values are colored against the player's effective skill.
+fishingRank, fishingModifier = 20, 5
+tick()
+assert(tooltip.lines[2] == "Fishing |cff40c0401|r-|cff40c04025|r")
+fishingModifier = 0
+tick()
+assert(tooltip.lines[2] == "Fishing |cff40c0401|r-|cffff202025|r")
+
+hovered = { mapID = 1447, mapType = 3, name = "Azshara" }
+fishingRank, fishingModifier = 250, 50
+tick()
+assert(tooltip.lines[2] == "Fishing |cff40c040205|r-|cff40c040300|r (some waters: |cffff2020425|r)")
+fishingRank, fishingModifier = nil, nil
+tick()
+assert(tooltip.lines[2] == "Fishing 205-300 (some waters: 425)")
+
+-- Cities have no level range but still show their fishing requirement.
+hovered = { mapID = 1453, mapType = 3, name = "Stormwind City" }
+tick()
+assert(tooltip.shown and #tooltip.lines == 1 and tooltip.line == "Fishing 1-75")
 
 hovered = { mapID = 2548, mapType = 3, name = "Riverglades" }
 tick()
 assert(tooltip.shown and tooltip.title == "Riverglades" and tooltip.line == "Level |cff80808035|r-|cffff000045|r")
+assert(#tooltip.lines == 1)
 
 playerLevel = 35
 tick()

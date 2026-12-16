@@ -45,3 +45,53 @@ addon.zoneLevels = {
     [2521] = { 1, 12 }, -- Zephras Isle
     [2548] = { 35, 45 }, -- Riverglades
 }
+
+-- Fishing skill per zone: { can fish from, always a catch from, harder waters }.
+-- The third value marks waters inside the zone with a higher threshold.
+-- Source: Wowhead's Forever fishing guide; see README.md.
+addon.zoneFishing = {
+    [1411] = { 1, 25 }, -- Durotar
+    [1412] = { 1, 25 }, -- Mulgore
+    [1413] = { 1, 75 }, -- The Barrens
+    [1416] = { 130, 225 }, -- Alterac Mountains
+    [1417] = { 130, 225 }, -- Arathi Highlands
+    [1420] = { 1, 25 }, -- Tirisfal Glades
+    [1421] = { 1, 75 }, -- Silverpine Forest
+    [1422] = { 205, 300 }, -- Western Plaguelands
+    [1423] = { 330, 425 }, -- Eastern Plaguelands
+    [1424] = { 55, 150 }, -- Hillsbrad Foothills
+    [1425] = { 205, 300 }, -- The Hinterlands
+    [1426] = { 1, 25 }, -- Dun Morogh
+    [1428] = { 330, 425 }, -- Burning Steppes
+    [1429] = { 1, 25 }, -- Elwynn Forest
+    [1430] = { 330, 425 }, -- Deadwind Pass
+    [1431] = { 55, 150 }, -- Duskwood
+    [1432] = { 1, 75 }, -- Loch Modan
+    [1433] = { 55, 150 }, -- Redridge Mountains
+    [1434] = { 130, 225, 300 }, -- Stranglethorn Vale (Jaguero Isle)
+    [1435] = { 130, 225 }, -- Swamp of Sorrows
+    [1436] = { 1, 75 }, -- Westfall
+    [1437] = { 55, 150 }, -- Wetlands
+    [1438] = { 1, 25 }, -- Teldrassil
+    [1439] = { 1, 75 }, -- Darkshore
+    [1440] = { 55, 150 }, -- Ashenvale
+    [1441] = { 130, 225 }, -- Thousand Needles
+    [1442] = { 55, 150 }, -- Stonetalon Mountains
+    [1443] = { 130, 225 }, -- Desolace
+    [1444] = { 205, 300, 425 }, -- Feralas (Jademir Lake)
+    [1445] = { 130, 225 }, -- Dustwallow Marsh
+    [1446] = { 205, 300 }, -- Tanaris
+    [1447] = { 205, 300, 425 }, -- Azshara (Bay of Storms, Hetaera's Clutch, Scalebeard's Cave)
+    [1448] = { 205, 300 }, -- Felwood
+    [1449] = { 205, 300 }, -- Un'Goro Crater
+    [1450] = { 205, 300 }, -- Moonglade
+    [1451] = { 330, 425 }, -- Silithus
+    [1452] = { 330, 425 }, -- Winterspring
+    [1453] = { 1, 75 }, -- Stormwind City
+    [1454] = { 1, 75 }, -- Orgrimmar
+    [1455] = { 1, 75 }, -- Ironforge
+    [1456] = { 1, 75 }, -- Thunder Bluff
+    [1457] = { 1, 75 }, -- Darnassus
+    [1458] = { 1, 75 }, -- Undercity
+    [2521] = { 1, 25 }, -- Zephras Isle
+}
