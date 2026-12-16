@@ -8,8 +8,11 @@ local function newFrame()
         self.registeredEvent = nil
     end
     function frame:SetOwner(owner, anchor) self.owner, self.anchor = owner, anchor end
-    function frame:SetText(text) self.title = text end
-    function frame:AddLine(text) self.line = text end
+    function frame:SetText(text) self.title, self.lines, self.line = text, {}, nil end
+    function frame:AddLine(text)
+        self.lines[#self.lines + 1] = text
+        self.line = self.line or text
+    end
     function frame:Show() self.shown = true end
     function frame:Hide() self.shown = false end
     return frame
@@ -35,6 +38,25 @@ function GetQuestDifficultyColor(level)
     return { r = 1, g = 1, b = 0 }
 end
 
+-- Profession mocks: skill line -> { rank, modifier }. Missing means unlearned.
+local professions = {}
+local professionOrder = { 182, 186, 393, 356 }
+function GetProfessions()
+    local indexes = {}
+    for slot, skillLine in ipairs(professionOrder) do
+        if professions[skillLine] then
+            indexes[#indexes + 1] = slot
+        end
+    end
+    -- Mimic the real API, which returns nil for empty slots.
+    return indexes[1], indexes[2], nil, indexes[3], indexes[4]
+end
+function GetProfessionInfo(slot)
+    local skillLine = professionOrder[slot]
+    local info = professions[skillLine]
+    return "Profession", 136245, info[1], 300, 0, 0, skillLine, info[2]
+end
+
 local hovered, clientMin, clientMax
 C_Map = {
     GetMapInfoAtPosition = function(mapID, x, y)
@@ -51,7 +73,51 @@ function map:GetMapID() return self.mapID end
 function map:GetNormalizedCursorPosition() return 0.25, 0.75 end
 map.mapID = 12
 
-local addon = {}
+local localeFiles = {}
+local localeManifestLoaded = false
+for line in io.lines("ZoneLens.toc") do
+    if line == "Locales\\Locales.xml" then
+        localeManifestLoaded = true
+    elseif line == "Core\\Core.lua" then
+        assert(localeManifestLoaded)
+    end
+end
+assert(localeManifestLoaded)
+local separator = package.config:sub(1, 1)
+for line in io.lines("Locales" .. separator .. "Locales.xml") do
+    local file = line:match('<Script%s+file="([^"]+)"%s*/>')
+    if file then
+        localeFiles[#localeFiles + 1] = "Locales" .. separator .. file
+    end
+end
+
+local function loadLocales(locale)
+    if locale then
+        GetLocale = function() return locale end
+    else
+        GetLocale = nil
+    end
+    local localizedAddon = {}
+    for _, file in ipairs(localeFiles) do
+        assert(loadfile(file))("ZoneLens", localizedAddon)
+    end
+    return localizedAddon
+end
+
+local fishingNames = {
+    enUS = "Fishing", deDE = "Angeln", esES = "Pesca", esMX = "Pesca",
+    frFR = "Pêche", itIT = "Pesca", koKR = "낚시", ptBR = "Pesca",
+    ruRU = "Рыбная ловля", zhCN = "钓鱼", zhTW = "釣魚",
+}
+for locale, fishing in pairs(fishingNames) do
+    local localizedAddon = loadLocales(locale)
+    assert(localizedAddon.L.FISHING == fishing, locale)
+    assert(localizedAddon.L.HARDER_WATERS:format("300"):find("300", 1, true), locale)
+    localizedAddon.L.FISHING = nil
+    assert(localizedAddon.L.FISHING == "Fishing", locale)
+end
+assert(loadLocales("unknown").L.FISHING == "Fishing")
+local addon = loadLocales()
 assert(loadfile("Core/Data.lua"))("ZoneLens", addon)
 
 -- Exercise the load-on-demand path and make sure unrelated loads do nothing.
@@ -75,10 +141,64 @@ clientMin, clientMax = 0, 0
 tick()
 assert(tooltip.shown and tooltip.title == "Elwynn Forest" and tooltip.line == "Level |cff8080801|r-|cff80808010|r")
 assert(tooltip.owner == map and tooltip.anchor == "ANCHOR_CURSOR")
+assert(#tooltip.lines == 5)
+assert(tooltip.lines[2] == "Herbalism 1-15")
+assert(tooltip.lines[3] == "Mining 1")
+assert(tooltip.lines[4] == "Skinning 1")
+assert(tooltip.lines[5] == "Fishing 1-25")
+
+-- Values are colored against the player's effective skill.
+professions[356] = { 20, 5 }
+professions[182] = { 10, 0 }
+tick()
+assert(tooltip.lines[2] == "Herbalism |cff40c0401|r-|cffff202015|r")
+assert(tooltip.lines[3] == "Mining 1")
+assert(tooltip.lines[5] == "Fishing |cff40c0401|r-|cff40c04025|r")
+professions[356] = { 20, 0 }
+tick()
+assert(tooltip.lines[5] == "Fishing |cff40c0401|r-|cffff202025|r")
+
+-- Skinning follows the zone's level range.
+hovered = { mapID = 1434, mapType = 3, name = "Stranglethorn Vale" }
+professions[393] = { 160, 10 }
+tick()
+assert(tooltip.lines[4] == "Skinning |cff40c040150|r-|cffff2020225|r")
+assert(tooltip.lines[5] == "Fishing |cffff2020130|r-|cffff2020225|r (some waters: |cffff2020300|r)")
+hovered = { mapID = 1433, mapType = 3, name = "Redridge Mountains" }
+tick()
+assert(tooltip.lines[4] == "Skinning |cff40c04050|r-|cff40c040125|r")
+
+hovered = { mapID = 1447, mapType = 3, name = "Azshara" }
+professions = { [356] = { 250, 50 } }
+tick()
+assert(tooltip.lines[5] == "Fishing |cff40c040205|r-|cff40c040300|r (some waters: |cffff2020425|r)")
+professions = {}
+tick()
+assert(tooltip.lines[5] == "Fishing 205-300 (some waters: 425)")
+
+-- Without GetProfessions, skills come from the skill line list.
+local savedGetProfessions = GetProfessions
+GetProfessions = nil
+function GetNumSkillLines() return 2 end
+function GetSkillLineInfo(index)
+    if index == 1 then
+        return "Secondary Skills", true
+    end
+    return "Fishing", false, false, 300, 0, 25
+end
+tick()
+assert(tooltip.lines[5] == "Fishing |cff40c040205|r-|cff40c040300|r (some waters: |cffff2020425|r)")
+GetProfessions, GetNumSkillLines, GetSkillLineInfo = savedGetProfessions, nil, nil
+
+-- Cities have no level range but still show their fishing requirement.
+hovered = { mapID = 1453, mapType = 3, name = "Stormwind City" }
+tick()
+assert(tooltip.shown and #tooltip.lines == 1 and tooltip.line == "Fishing 1-75")
 
 hovered = { mapID = 2548, mapType = 3, name = "Riverglades" }
 tick()
 assert(tooltip.shown and tooltip.title == "Riverglades" and tooltip.line == "Level |cff80808035|r-|cffff000045|r")
+assert(#tooltip.lines == 2 and tooltip.lines[2] == "Skinning 175-225")
 
 playerLevel = 35
 tick()

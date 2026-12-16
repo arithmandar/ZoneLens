@@ -10,17 +10,17 @@
 ## Title-ruRU: Лупа зон
 ## Title-zhCN: 区域透镜
 ## Title-zhTW: 區域透鏡
-## Notes: Shows suggested zone levels on the world map.
-## Notes-deDE: Zeigt empfohlene Gebietsstufen auf der Weltkarte an.
-## Notes-esES: Muestra los niveles recomendados de las zonas en el mapa del mundo.
-## Notes-esMX: Muestra los niveles recomendados de las zonas en el mapa del mundo.
-## Notes-frFR: Affiche les niveaux recommandés des zones sur la carte du monde.
-## Notes-itIT: Mostra i livelli consigliati delle zone sulla mappa del mondo.
-## Notes-koKR: 세계 지도에 지역별 권장 레벨을 표시합니다.
-## Notes-ptBR: Mostra os níveis recomendados das zonas no mapa-múndi.
-## Notes-ruRU: Показывает рекомендуемые уровни зон на карте мира.
-## Notes-zhCN: 在世界地图上显示区域的建议等级。
-## Notes-zhTW: 在世界地圖上顯示區域的建議等級。
+## Notes: Shows suggested zone levels and gathering skill requirements on the world map.
+## Notes-deDE: Zeigt empfohlene Gebietsstufen und benötigte Fertigkeiten für Sammelberufe auf der Weltkarte an.
+## Notes-esES: Muestra los niveles recomendados de las zonas y la habilidad de recolección necesaria en el mapa del mundo.
+## Notes-esMX: Muestra los niveles recomendados de las zonas y la habilidad de recolección necesaria en el mapa del mundo.
+## Notes-frFR: Affiche les niveaux recommandés des zones et la compétence de récolte requise sur la carte du monde.
+## Notes-itIT: Mostra i livelli consigliati delle zone e l'abilità di raccolta richiesta sulla mappa del mondo.
+## Notes-koKR: 세계 지도에 지역별 권장 레벨과 필요한 채집 숙련도를 표시합니다.
+## Notes-ptBR: Mostra os níveis recomendados das zonas e a perícia de coleta necessária no mapa-múndi.
+## Notes-ruRU: Показывает рекомендуемые уровни зон и требуемый навык собирательства на карте мира.
+## Notes-zhCN: 在世界地图上显示区域的建议等级与采集专业技能需求。
+## Notes-zhTW: 在世界地圖上顯示區域的建議等級與採集專業技能需求。
 ## Version: @project-version@
 ## Author: arith
 ## X-License: GPL-2.0-or-later
@@ -39,5 +39,6 @@
 ## X-Date: @project-date-iso@
 ## X-Curse-Project-ID: 1860674
 
+Locales\Locales.xml
 Core\Core.lua
 Core\Data.lua

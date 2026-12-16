@@ -1,8 +1,20 @@
 # Zone Lens
 
-A lightweight WoW Forever addon that shows a zone's suggested level range when
-you hover over it on Blizzard's world map. It also works when viewing a zone map
-itself. The name comes from the game and is localized by the client.
+A lightweight WoW Forever addon that shows a zone's suggested level range and
+gathering skill requirements when you hover over it on Blizzard's world map.
+It also works when viewing a zone map itself. The name comes from the game and
+is localized by the client.
+
+For example, hovering over Stranglethorn Vale shows:
+
+```text
+Stranglethorn Vale
+Level 30-45
+Herbalism 85-210
+Mining 65-230
+Skinning 150-225
+Fishing 130-225 (some waters: 300)
+```
 
 ## Installation
 
@@ -21,7 +33,7 @@ The addon uses the client's range when available. Forever currently may return
 zeroes, so the addon falls back to approximate ranges for original-world zones,
 Zephras Isle, and Riverglades. These are guides, not guaranteed creature or
 quest levels. Cities and zones without reliable range data show no level
-tooltip; Shen'dralas and Mount Hyjal are not currently in the fallback table.
+line; Shen'dralas and Mount Hyjal are not currently in the fallback table.
 Each end of the range uses the game's difficulty color for that level relative
 to your character's current level.
 
@@ -29,9 +41,42 @@ to your character's current level.
 - Forever zones: [Zephras Isle](https://warcraft.wiki.gg/wiki/Zephras_Isle) and [Riverglades](https://warcraft.wiki.gg/wiki/Riverglades).
 - Map IDs: [OpenMap Forever level data](https://github.com/openmap-world/openmap/blob/main/OpenMap/Data/Forever/Levels.lua).
 
+## Gathering skills
+
+Below the level range, the tooltip lists the skill needed for each gathering
+profession, in this order:
+
+- Herbalism: the lowest and highest herb that grows in the zone.
+- Mining: the lowest and highest ore vein in the zone.
+- Skinning: worked out from the zone's level range. Creatures up to level 10
+  need 1 skill, levels 11-20 need (level - 10) x 10, and higher levels need
+  level x 5.
+- Fishing: the skill needed to fish there and the skill at which fish no
+  longer get away, such as `Fishing 130-225`. Harder waters follow in
+  parentheses: Jaguero Isle in Stranglethorn Vale, Jademir Lake in Feralas,
+  and three spots in Azshara.
+
+A profession is left out when the zone has nothing to gather for it. Capital
+cities have no level range, so they show only Fishing, plus Mining in Thunder
+Bluff. When your character knows a profession, each value is green if your
+effective skill (including tool, lure and gear bonuses) meets it, and red if
+it does not.
+
+Riverglades, Shen'dralas and Mount Hyjal have no Herbalism, Mining or Fishing
+data yet. Riverglades still shows Skinning from its level range.
+
+- Herbalism: [Wowhead: Herbalism in Forever](https://www.wowhead.com/forever/guide/professions/herbalism/overview-leveling).
+- Mining: [Wowhead: Mining in Forever](https://www.wowhead.com/forever/guide/professions/mining/overview-leveling). Felwood veins come from [ForeverWoW's mining page](https://foreverwow.com/professions/mining/), which lists Wowhead's Forever records.
+- Skinning: [Wowhead: Skinning in Forever](https://www.wowhead.com/forever/guide/professions/skinning/overview-leveling).
+- Fishing: [Wowhead: Fishing requirements by zone in Forever](https://www.wowhead.com/forever/guide/professions/fishing/overview-leveling).
+
 ## Development
 
-Run `lua tests\ZoneLensTest.lua` from the addon folder. The tests mock the
+Translations are in `Locales`, one file per locale, loaded through
+`Locales/Locales.xml`. `enUS.lua` provides the fallback strings and must load
+before the other locale files.
+
+Run `lua tests\ZoneLensTest.lua` from the addon folder with Lua 5.1. The tests mock the
 WoW UI; an in-game check is still needed for actual map behavior and layout.
 
 ## License
