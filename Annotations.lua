@@ -2,17 +2,18 @@
 -- LuaLS declarations for Zone Lens. This file is never loaded by the game.
 
 ---@class ZoneLensLocale
----@field FISHING string Fallback name of the Fishing skill.
+---@field HERBALISM string
+---@field MINING string
+---@field SKINNING string
+---@field FISHING string
 ---@field HARDER_WATERS string Suffix for harder waters; `%s` is the skill value.
 
 ---@class ZoneLensAddon
 ---@field L ZoneLensLocale
 ---@field zoneLevels table<integer, integer[]> uiMapID -> { minimum level, maximum level }
+---@field zoneHerbalism table<integer, integer[]> uiMapID -> { lowest herb, highest herb }
+---@field zoneMining table<integer, integer[]> uiMapID -> { lowest vein, highest vein }
 ---@field zoneFishing table<integer, integer[]> uiMapID -> { can fish from, always a catch from, harder waters? }
-
----Localized name of the Fishing profession, if the client defines it.
----@type string?
-PROFESSIONS_FISHING = nil
 
 ---@return integer? prof1
 ---@return integer? prof2

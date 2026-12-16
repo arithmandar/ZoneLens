@@ -95,3 +95,91 @@ addon.zoneFishing = {
     [1458] = { 1, 75 }, -- Undercity
     [2521] = { 1, 25 }, -- Zephras Isle
 }
+
+-- Herbalism skill per zone: { lowest herb, highest herb }.
+-- Source: Wowhead's Forever herbalism guide; see README.md.
+addon.zoneHerbalism = {
+    [1411] = { 1, 50 }, -- Durotar
+    [1412] = { 1, 15 }, -- Mulgore
+    [1413] = { 1, 125 }, -- The Barrens
+    [1416] = { 85, 195 }, -- Alterac Mountains
+    [1417] = { 85, 185 }, -- Arathi Highlands
+    [1418] = { 115, 210 }, -- Badlands
+    [1419] = { 170, 250 }, -- Blasted Lands
+    [1420] = { 1, 15 }, -- Tirisfal Glades
+    [1421] = { 1, 150 }, -- Silverpine Forest
+    [1422] = { 220, 285 }, -- Western Plaguelands
+    [1423] = { 220, 300 }, -- Eastern Plaguelands
+    [1424] = { 50, 185 }, -- Hillsbrad Foothills
+    [1425] = { 85, 260 }, -- The Hinterlands
+    [1426] = { 1, 15 }, -- Dun Morogh
+    [1427] = { 205, 205 }, -- Searing Gorge
+    [1428] = { 230, 300 }, -- Burning Steppes
+    [1429] = { 1, 15 }, -- Elwynn Forest
+    [1431] = { 50, 125 }, -- Duskwood
+    [1432] = { 1, 100 }, -- Loch Modan
+    [1433] = { 1, 100 }, -- Redridge Mountains
+    [1434] = { 85, 210 }, -- Stranglethorn Vale
+    [1435] = { 85, 235 }, -- Swamp of Sorrows
+    [1436] = { 1, 100 }, -- Westfall
+    [1437] = { 50, 150 }, -- Wetlands
+    [1438] = { 1, 50 }, -- Teldrassil
+    [1439] = { 1, 100 }, -- Darkshore
+    [1440] = { 50, 250 }, -- Ashenvale
+    [1441] = { 100, 125 }, -- Thousand Needles
+    [1442] = { 50, 125 }, -- Stonetalon Mountains
+    [1443] = { 85, 250 }, -- Desolace
+    [1444] = { 85, 260 }, -- Feralas
+    [1445] = { 85, 185 }, -- Dustwallow Marsh
+    [1446] = { 85, 210 }, -- Tanaris
+    [1447] = { 85, 280 }, -- Azshara
+    [1448] = { 220, 285 }, -- Felwood
+    [1449] = { 230, 280 }, -- Un'Goro Crater
+    [1451] = { 230, 300 }, -- Silithus
+    [1452] = { 280, 300 }, -- Winterspring
+    [2521] = { 1, 15 }, -- Zephras Isle
+}
+
+-- Mining skill per zone: { lowest vein, highest vein }.
+-- Source: Wowhead's Forever mining guide; see README.md.
+addon.zoneMining = {
+    [1411] = { 1, 1 }, -- Durotar
+    [1412] = { 1, 1 }, -- Mulgore
+    [1413] = { 1, 75 }, -- The Barrens
+    [1416] = { 1, 230 }, -- Alterac Mountains
+    [1417] = { 65, 230 }, -- Arathi Highlands
+    [1418] = { 75, 230 }, -- Badlands
+    [1419] = { 155, 245 }, -- Blasted Lands
+    [1420] = { 1, 1 }, -- Tirisfal Glades
+    [1421] = { 1, 75 }, -- Silverpine Forest
+    [1422] = { 155, 275 }, -- Western Plaguelands
+    [1423] = { 155, 275 }, -- Eastern Plaguelands
+    [1424] = { 1, 230 }, -- Hillsbrad Foothills
+    [1425] = { 75, 245 }, -- The Hinterlands
+    [1426] = { 1, 1 }, -- Dun Morogh
+    [1427] = { 75, 245 }, -- Searing Gorge
+    [1428] = { 155, 275 }, -- Burning Steppes
+    [1429] = { 1, 1 }, -- Elwynn Forest
+    [1431] = { 1, 155 }, -- Duskwood
+    [1432] = { 1, 75 }, -- Loch Modan
+    [1433] = { 1, 75 }, -- Redridge Mountains
+    [1434] = { 65, 230 }, -- Stranglethorn Vale
+    [1435] = { 75, 230 }, -- Swamp of Sorrows
+    [1436] = { 1, 75 }, -- Westfall
+    [1437] = { 1, 155 }, -- Wetlands
+    [1439] = { 1, 75 }, -- Darkshore
+    [1440] = { 1, 155 }, -- Ashenvale
+    [1441] = { 1, 230 }, -- Thousand Needles
+    [1442] = { 1, 230 }, -- Stonetalon Mountains
+    [1443] = { 1, 230 }, -- Desolace
+    [1444] = { 75, 245 }, -- Feralas
+    [1445] = { 65, 230 }, -- Dustwallow Marsh
+    [1446] = { 75, 245 }, -- Tanaris
+    [1447] = { 155, 275 }, -- Azshara
+    [1448] = { 155, 245 }, -- Felwood
+    [1449] = { 155, 275 }, -- Un'Goro Crater
+    [1451] = { 155, 245 }, -- Silithus
+    [1452] = { 155, 275 }, -- Winterspring
+    [1456] = { 1, 1 }, -- Thunder Bluff
+    [2521] = { 1, 1 }, -- Zephras Isle
+}

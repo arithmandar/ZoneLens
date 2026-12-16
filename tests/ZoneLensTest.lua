@@ -38,16 +38,23 @@ function GetQuestDifficultyColor(level)
     return { r = 1, g = 1, b = 0 }
 end
 
--- Fishing skill mocks; nil means the character has not learned Fishing.
-local fishingRank, fishingModifier
+-- Profession mocks: skill line -> { rank, modifier }. Missing means unlearned.
+local professions = {}
+local professionOrder = { 182, 186, 393, 356 }
 function GetProfessions()
-    if fishingRank then
-        return nil, nil, nil, 4, nil
+    local indexes = {}
+    for slot, skillLine in ipairs(professionOrder) do
+        if professions[skillLine] then
+            indexes[#indexes + 1] = slot
+        end
     end
+    -- Mimic the real API, which returns nil for empty slots.
+    return indexes[1], indexes[2], nil, indexes[3], indexes[4]
 end
-function GetProfessionInfo(index)
-    assert(index == 4)
-    return "Fishing", 136245, fishingRank, 300, 0, 0, 356, fishingModifier
+function GetProfessionInfo(slot)
+    local skillLine = professionOrder[slot]
+    local info = professions[skillLine]
+    return "Profession", 136245, info[1], 300, 0, 0, skillLine, info[2]
 end
 
 local hovered, clientMin, clientMax
@@ -91,23 +98,54 @@ clientMin, clientMax = 0, 0
 tick()
 assert(tooltip.shown and tooltip.title == "Elwynn Forest" and tooltip.line == "Level |cff8080801|r-|cff80808010|r")
 assert(tooltip.owner == map and tooltip.anchor == "ANCHOR_CURSOR")
-assert(tooltip.lines[2] == "Fishing 1-25")
+assert(#tooltip.lines == 5)
+assert(tooltip.lines[2] == "Herbalism 1-15")
+assert(tooltip.lines[3] == "Mining 1")
+assert(tooltip.lines[4] == "Skinning 1")
+assert(tooltip.lines[5] == "Fishing 1-25")
 
--- Fishing values are colored against the player's effective skill.
-fishingRank, fishingModifier = 20, 5
+-- Values are colored against the player's effective skill.
+professions[356] = { 20, 5 }
+professions[182] = { 10, 0 }
 tick()
-assert(tooltip.lines[2] == "Fishing |cff40c0401|r-|cff40c04025|r")
-fishingModifier = 0
+assert(tooltip.lines[2] == "Herbalism |cff40c0401|r-|cffff202015|r")
+assert(tooltip.lines[3] == "Mining 1")
+assert(tooltip.lines[5] == "Fishing |cff40c0401|r-|cff40c04025|r")
+professions[356] = { 20, 0 }
 tick()
-assert(tooltip.lines[2] == "Fishing |cff40c0401|r-|cffff202025|r")
+assert(tooltip.lines[5] == "Fishing |cff40c0401|r-|cffff202025|r")
+
+-- Skinning follows the zone's level range.
+hovered = { mapID = 1434, mapType = 3, name = "Stranglethorn Vale" }
+professions[393] = { 160, 10 }
+tick()
+assert(tooltip.lines[4] == "Skinning |cff40c040150|r-|cffff2020225|r")
+assert(tooltip.lines[5] == "Fishing |cffff2020130|r-|cffff2020225|r (some waters: |cffff2020300|r)")
+hovered = { mapID = 1433, mapType = 3, name = "Redridge Mountains" }
+tick()
+assert(tooltip.lines[4] == "Skinning |cff40c04050|r-|cff40c040125|r")
 
 hovered = { mapID = 1447, mapType = 3, name = "Azshara" }
-fishingRank, fishingModifier = 250, 50
+professions = { [356] = { 250, 50 } }
 tick()
-assert(tooltip.lines[2] == "Fishing |cff40c040205|r-|cff40c040300|r (some waters: |cffff2020425|r)")
-fishingRank, fishingModifier = nil, nil
+assert(tooltip.lines[5] == "Fishing |cff40c040205|r-|cff40c040300|r (some waters: |cffff2020425|r)")
+professions = {}
 tick()
-assert(tooltip.lines[2] == "Fishing 205-300 (some waters: 425)")
+assert(tooltip.lines[5] == "Fishing 205-300 (some waters: 425)")
+
+-- Without GetProfessions, skills come from the skill line list.
+local savedGetProfessions = GetProfessions
+GetProfessions = nil
+function GetNumSkillLines() return 2 end
+function GetSkillLineInfo(index)
+    if index == 1 then
+        return "Secondary Skills", true
+    end
+    return "Fishing", false, false, 300, 0, 25
+end
+tick()
+assert(tooltip.lines[5] == "Fishing |cff40c040205|r-|cff40c040300|r (some waters: |cffff2020425|r)")
+GetProfessions, GetNumSkillLines, GetSkillLineInfo = savedGetProfessions, nil, nil
 
 -- Cities have no level range but still show their fishing requirement.
 hovered = { mapID = 1453, mapType = 3, name = "Stormwind City" }
@@ -117,7 +155,7 @@ assert(tooltip.shown and #tooltip.lines == 1 and tooltip.line == "Fishing 1-75")
 hovered = { mapID = 2548, mapType = 3, name = "Riverglades" }
 tick()
 assert(tooltip.shown and tooltip.title == "Riverglades" and tooltip.line == "Level |cff80808035|r-|cffff000045|r")
-assert(#tooltip.lines == 1)
+assert(#tooltip.lines == 2 and tooltip.lines[2] == "Skinning 175-225")
 
 playerLevel = 35
 tick()
