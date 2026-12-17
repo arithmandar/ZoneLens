@@ -58,9 +58,13 @@ function GetProfessionInfo(slot)
 end
 
 local hovered, clientMin, clientMax
+local now = 0
+function GetTime() return now end
+local mapTypes = { [12] = 2, [1429] = 3, [1433] = 3 }
 C_Map = {
+    GetMapInfo = function(mapID) return { mapType = mapTypes[mapID] } end,
     GetMapInfoAtPosition = function(mapID, x, y)
-        assert(mapID == 12 and x == 0.25 and y == 0.75)
+        assert(mapTypes[mapID] and x == 0.25 and y == 0.75)
         return hovered
     end,
     GetMapLevels = function() return clientMin, clientMax end,
@@ -132,8 +136,10 @@ assert(not loader.registeredEvent and #frames == 3)
 
 local tooltip, updater = frames[2], frames[3]
 assert(tooltip.parent == map and tooltip.template == "GameTooltipTemplate")
-local function tick()
-    updater.scripts.OnUpdate(updater, 0.1)
+local function tick(elapsed)
+    elapsed = elapsed or 0.1
+    now = now + elapsed
+    updater.scripts.OnUpdate(updater, elapsed)
 end
 
 hovered = { mapID = 1429, mapType = 3, name = "Elwynn Forest" }
@@ -241,9 +247,48 @@ map.mapID = nil
 tick()
 assert(not tooltip.shown)
 
+-- Zone maps hide the tooltip after five seconds, until the hover changes.
+map.mapID = 1429
+tick()
+assert(tooltip.shown)
+tick(4.9)
+assert(tooltip.shown)
+tick(0.1)
+assert(not tooltip.shown)
+tick(1)
+assert(not tooltip.shown)
+map.focused = false
+tick()
+map.focused = true
+tick()
+assert(tooltip.shown)
+tick(5)
+assert(not tooltip.shown)
+hovered = { mapID = 1433, mapType = 3, name = "Redridge Mountains" }
+tick()
+assert(tooltip.shown)
+tick(5)
+assert(not tooltip.shown)
+map.mapID = 1433
+tick()
+assert(tooltip.shown)
+tick(5)
+assert(not tooltip.shown)
+map.scripts.OnHide(map)
+tick()
+assert(tooltip.shown)
+
+-- Continent map hovers remain visible regardless of duration.
+map.mapID = 12
+tick()
+assert(tooltip.shown)
+tick(10)
+assert(tooltip.shown)
+
 -- Also cover initialization when Blizzard's map was already loaded.
 frames = {}
 map.mapID = 12
+hovered = { mapID = 1429, mapType = 3, name = "Elwynn Forest" }
 C_Map.GetMapLevels = nil
 assert(loadfile("Core/Core.lua"))("ZoneLens", addon)
 assert(#frames == 2)

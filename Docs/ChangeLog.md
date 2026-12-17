@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.3.1 - Dec. 17, 2026
+
+- Added a timer for hiding the tooltip after 2 seconds when hovering over a zone.
+
 ## v1.3.0 - Dec. 17, 2026
 
 - Show the skill needed for each gathering profession below the level range:

@@ -109,6 +109,12 @@ local function InitializeMap()
     local tooltip = CreateFrame("GameTooltip", "ZoneLensTooltip", map, "GameTooltipTemplate")
     local updater = CreateFrame("Frame", nil, map)
     local elapsedSinceUpdate = 0
+    local hoveredMapID, hoveredZoneID, tooltipDeadline
+
+    local function ResetTooltip()
+        hoveredMapID, hoveredZoneID, tooltipDeadline = nil, nil, nil
+        tooltip:Hide()
+    end
 
     updater:SetScript("OnUpdate", function(_, elapsed)
         elapsedSinceUpdate = elapsedSinceUpdate + elapsed
@@ -117,15 +123,16 @@ local function InitializeMap()
         end
         elapsedSinceUpdate = 0
 
-        if not map:IsCanvasMouseFocus() or not map:GetMapID() then
-            tooltip:Hide()
+        local mapID = map:GetMapID()
+        if not map:IsCanvasMouseFocus() or not mapID then
+            ResetTooltip()
             return
         end
 
         local x, y = map:GetNormalizedCursorPosition()
-        local info = C_Map.GetMapInfoAtPosition(map:GetMapID(), x, y)
+        local info = C_Map.GetMapInfoAtPosition(mapID, x, y)
         if not info or info.mapType ~= Enum.UIMapType.Zone then
-            tooltip:Hide()
+            ResetTooltip()
             return
         end
 
@@ -141,6 +148,16 @@ local function InitializeMap()
             end
         end
         if not minimum and #lines == 0 then
+            ResetTooltip()
+            return
+        end
+
+        if hoveredMapID ~= mapID or hoveredZoneID ~= info.mapID then
+            hoveredMapID, hoveredZoneID = mapID, info.mapID
+            local mapInfo = C_Map.GetMapInfo(mapID)
+            tooltipDeadline = mapInfo and mapInfo.mapType == Enum.UIMapType.Zone and GetTime() + 2 or nil
+        end
+        if tooltipDeadline and GetTime() >= tooltipDeadline then
             tooltip:Hide()
             return
         end
@@ -160,9 +177,7 @@ local function InitializeMap()
         tooltip:Show()
     end)
 
-    map:HookScript("OnHide", function()
-        tooltip:Hide()
-    end)
+    map:HookScript("OnHide", ResetTooltip)
 end
 
 if WorldMapFrame then
