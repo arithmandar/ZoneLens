@@ -5,6 +5,10 @@ gathering skill requirements when you hover over it on Blizzard's world map.
 It also works when viewing a zone map itself. The name comes from the game and
 is localized by the client.
 
+On a zone map, the tooltip disappears after five seconds. Move off the map and
+back, or hover over another zone, to show it again. Continent map tooltips stay
+visible while hovered.
+
 For example, hovering over Stranglethorn Vale shows:
 
 ```text
