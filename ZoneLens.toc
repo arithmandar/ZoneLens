@@ -25,6 +25,7 @@
 ## Author: arith
 ## X-License: GPL-2.0-or-later
 ## IconTexture: Interface\Addons\ZoneLens\Images\ZoneLens
+## SavedVariables: ZoneLensDB
 ## Category: Map
 ## Category-deDE: Karte
 ## Category-esES: Mapa
@@ -40,5 +41,6 @@
 ## X-Curse-Project-ID: 1860674
 
 Locales\Locales.xml
+Core\Options.lua
 Core\Core.lua
 Core\Data.lua

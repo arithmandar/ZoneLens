@@ -7,13 +7,20 @@
 ---@field SKINNING string
 ---@field FISHING string
 ---@field HARDER_WATERS string Suffix for harder waters; `%s` is the skill value.
+---@field TOOLTIP_DURATION string
+---@field SHOW_GATHERING_SKILLS string
 
 ---@class ZoneLensAddon
 ---@field L ZoneLensLocale
+---@field db ZoneLensSavedVariables
 ---@field zoneLevels table<integer, integer[]> uiMapID -> { minimum level, maximum level }
 ---@field zoneHerbalism table<integer, integer[]> uiMapID -> { lowest herb, highest herb }
 ---@field zoneMining table<integer, integer[]> uiMapID -> { lowest vein, highest vein }
 ---@field zoneFishing table<integer, integer[]> uiMapID -> { can fish from, always a catch from, harder waters? }
+
+---@class ZoneLensSavedVariables
+---@field tooltipDuration number
+---@field professions table<string, boolean>
 
 ---@return integer? prof1
 ---@return integer? prof2

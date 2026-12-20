@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.3.2 - Dec. 20, 2026
+
+- Added an option to set the zone tooltip duration from 1 to 5 seconds
+  (default: 2 seconds).
+- Added options to show or hide each gathering profession in tooltips.
+  All professions are shown by default.
+
 ## v1.3.1 - Dec. 17, 2026
 
 - Added a timer for hiding the tooltip after 2 seconds when hovering over a zone.

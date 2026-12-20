@@ -5,9 +5,10 @@ gathering skill requirements when you hover over it on Blizzard's world map.
 It also works when viewing a zone map itself. The name comes from the game and
 is localized by the client.
 
-On a zone map, the tooltip disappears after five seconds. Move off the map and
-back, or hover over another zone, to show it again. Continent map tooltips stay
-visible while hovered.
+On a zone map, the tooltip disappears after two seconds by default. Change its
+duration from one to five seconds in the Zone Lens option panel. Move off the
+map and back, or hover over another zone, to show it again. Continent map
+tooltips stay visible while hovered.
 
 For example, hovering over Stranglethorn Vale shows:
 
@@ -48,7 +49,8 @@ to your character's current level.
 ## Gathering skills
 
 Below the level range, the tooltip lists the skill needed for each gathering
-profession, in this order:
+profession, in this order. Each can be turned off in the Zone Lens option
+panel; all are enabled by default.
 
 - Herbalism: the lowest and highest herb that grows in the zone.
 - Mining: the lowest and highest ore vein in the zone.
@@ -62,9 +64,10 @@ profession, in this order:
 
 A profession is left out when the zone has nothing to gather for it. Capital
 cities have no level range, so they show only Fishing, plus Mining in Thunder
-Bluff. When your character knows a profession, each value is green if your
-effective skill (including tool, lure and gear bonuses) meets it, and red if
-it does not.
+Bluff, when those professions are enabled. If no enabled information is
+available, no tooltip is shown. When your character knows a profession, each
+value is green if your effective skill (including tool, lure and gear bonuses)
+meets it, and red if it does not.
 
 Riverglades, Shen'dralas and Mount Hyjal have no Herbalism, Mining or Fishing
 data yet. Riverglades still shows Skinning from its level range.
