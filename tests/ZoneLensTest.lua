@@ -2,6 +2,7 @@ local function newFrame()
     local frame = { scripts = {}, shown = false }
     function frame:SetScript(name, callback) self.scripts[name] = callback end
     function frame:HookScript(name, callback) self.scripts[name] = callback end
+    function frame:SetPoint(...) self.point = { ... } end
     function frame:RegisterEvent(name) self.registeredEvent = name end
     function frame:UnregisterEvent(name)
         assert(self.registeredEvent == name)
@@ -22,9 +23,41 @@ local frames = {}
 function CreateFrame(kind, name, parent, template)
     local frame = newFrame()
     frame.kind, frame.name, frame.parent, frame.template = kind, name, parent, template
+    function frame:CreateFontString()
+        return newFrame()
+    end
+    function frame:SetMinMaxValues(minimum, maximum) self.minimum, self.maximum = minimum, maximum end
+    function frame:SetSize(width, height) self.width, self.height = width, height end
+    function frame:SetChecked(value) self.checked = value end
+    function frame:GetChecked() return self.checked end
+    function frame:SetValueStep(step) self.step = step end
+    function frame:SetObeyStepOnDrag(value) self.obeyStepOnDrag = value end
+    function frame:SetValue(value)
+        value = math.max(self.minimum or value, math.min(self.maximum or value, value))
+        self.value = value
+        if self.scripts.OnValueChanged then
+            self.scripts.OnValueChanged(self, value)
+        end
+    end
+    function frame:GetValue() return self.value end
     frames[#frames + 1] = frame
     return frame
 end
+
+local optionCategories = {}
+function InterfaceOptions_AddCategory(panel)
+    optionCategories[#optionCategories + 1] = panel
+end
+Settings = {
+    RegisterCanvasLayoutCategory = function(panel, name)
+        local category = { panel = panel, name = name }
+        optionCategories[#optionCategories + 1] = category
+        return category
+    end,
+    RegisterAddOnCategory = function(category)
+        category.registered = true
+    end,
+}
 
 Enum = { UIMapType = { Zone = 3, Continent = 2 } }
 LEVEL = "Level"
@@ -113,28 +146,66 @@ local fishingNames = {
     frFR = "Pêche", itIT = "Pesca", koKR = "낚시", ptBR = "Pesca",
     ruRU = "Рыбная ловля", zhCN = "钓鱼", zhTW = "釣魚",
 }
+local tooltipDurationLabels = {
+    enUS = "Tooltip display duration (seconds)",
+    deDE = "Anzeigedauer des Tooltips (Sekunden)",
+    esES = "Duración del tooltip (segundos)",
+    esMX = "Duración del tooltip (segundos)",
+    frFR = "Durée d'affichage de l'infobulle (secondes)",
+    itIT = "Durata di visualizzazione del tooltip (secondi)",
+    koKR = "툴팁 표시 시간(초)",
+    ptBR = "Duração de exibição da dica (segundos)",
+    ruRU = "Время отображения подсказки (секунды)",
+    zhCN = "提示框显示时长（秒）",
+    zhTW = "提示框顯示時間（秒）",
+}
 for locale, fishing in pairs(fishingNames) do
     local localizedAddon = loadLocales(locale)
     assert(localizedAddon.L.FISHING == fishing, locale)
+    assert(localizedAddon.L.TOOLTIP_DURATION == tooltipDurationLabels[locale], locale)
+    if locale ~= "enUS" then
+        assert(rawget(localizedAddon.L, "SHOW_GATHERING_SKILLS"), locale)
+    else
+        assert(localizedAddon.L.SHOW_GATHERING_SKILLS == "Show gathering skills")
+    end
     assert(localizedAddon.L.HARDER_WATERS:format("300"):find("300", 1, true), locale)
     localizedAddon.L.FISHING = nil
     assert(localizedAddon.L.FISHING == "Fishing", locale)
 end
 assert(loadLocales("unknown").L.FISHING == "Fishing")
+assert(loadLocales("unknown").L.TOOLTIP_DURATION == "Tooltip display duration (seconds)")
 local addon = loadLocales()
 assert(loadfile("Core/Data.lua"))("ZoneLens", addon)
+assert(loadfile("Core/Options.lua"))("ZoneLens", addon)
+assert(addon.db.tooltipDuration == 2)
+assert(#optionCategories == 1 and optionCategories[1].name == "Zone Lens"
+    and optionCategories[1].registered)
+local durationSlider = frames[2]
+assert(durationSlider.minimum == 1 and durationSlider.maximum == 5 and durationSlider.step == 1)
+assert(durationSlider:GetValue() == 2)
+local professionKeys = { "HERBALISM", "MINING", "SKINNING", "FISHING" }
+local professionCheckboxes = { frames[3], frames[4], frames[5], frames[6] }
+for index, key in ipairs(professionKeys) do
+    assert(addon.db.professions[key] == true and professionCheckboxes[index]:GetChecked())
+end
+local function setProfession(index, enabled)
+    local checkbox = professionCheckboxes[index]
+    checkbox:SetChecked(enabled)
+    checkbox.scripts.OnClick(checkbox)
+end
 
 -- Exercise the load-on-demand path and make sure unrelated loads do nothing.
 WorldMapFrame = nil
+local frameOffset = #frames
 assert(loadfile("Core/Core.lua"))("ZoneLens", addon)
-local loader = frames[1]
+local loader = frames[frameOffset + 1]
 loader.scripts.OnEvent(loader, "ADDON_LOADED", "OtherAddon")
-assert(#frames == 1 and loader.registeredEvent == "ADDON_LOADED")
+assert(#frames == frameOffset + 1 and loader.registeredEvent == "ADDON_LOADED")
 WorldMapFrame = map
 loader.scripts.OnEvent(loader, "ADDON_LOADED", "Blizzard_WorldMap")
-assert(not loader.registeredEvent and #frames == 3)
+assert(not loader.registeredEvent and #frames == frameOffset + 3)
 
-local tooltip, updater = frames[2], frames[3]
+local tooltip, updater = frames[frameOffset + 2], frames[frameOffset + 3]
 assert(tooltip.parent == map and tooltip.template == "GameTooltipTemplate")
 local function tick(elapsed)
     elapsed = elapsed or 0.1
@@ -152,6 +223,36 @@ assert(tooltip.lines[2] == "Herbalism 1-15")
 assert(tooltip.lines[3] == "Mining 1")
 assert(tooltip.lines[4] == "Skinning 1")
 assert(tooltip.lines[5] == "Fishing 1-25")
+
+-- Each checkbox independently controls its line without hiding the zone level.
+for index, key in ipairs(professionKeys) do
+    setProfession(index, false)
+    tick()
+    assert(addon.db.professions[key] == false and #tooltip.lines == 4)
+    assert(tooltip.line == "Level |cff8080801|r-|cff80808010|r")
+    for _, line in ipairs(tooltip.lines) do
+        assert(not line:find(addon.L[key], 1, true), key)
+    end
+    setProfession(index, true)
+    tick()
+    assert(addon.db.professions[key] == true and #tooltip.lines == 5)
+end
+for index in ipairs(professionKeys) do
+    setProfession(index, false)
+end
+tick()
+assert(tooltip.shown and #tooltip.lines == 1 and tooltip.line == "Level |cff8080801|r-|cff80808010|r")
+hovered = { mapID = 1453, mapType = 3, name = "Stormwind City" }
+tick()
+assert(not tooltip.shown)
+setProfession(4, true)
+tick()
+assert(tooltip.shown and tooltip.line == "Fishing 1-75")
+for index in ipairs(professionKeys) do
+    setProfession(index, true)
+end
+hovered = { mapID = 1429, mapType = 3, name = "Elwynn Forest" }
+tick()
 
 -- Values are colored against the player's effective skill.
 professions[356] = { 20, 5 }
@@ -247,32 +348,49 @@ map.mapID = nil
 tick()
 assert(not tooltip.shown)
 
--- Zone maps hide the tooltip after five seconds, until the hover changes.
+-- Zone maps hide the tooltip after the configured duration, until the hover changes.
 map.mapID = 1429
 tick()
 assert(tooltip.shown)
-tick(4.9)
+tick(1.9)
 assert(tooltip.shown)
-tick(0.1)
+tick(0.2)
 assert(not tooltip.shown)
 tick(1)
 assert(not tooltip.shown)
+
+durationSlider:SetValue(5)
+hovered = { mapID = 1433, mapType = 3, name = "Redridge Mountains" }
+tick()
+assert(tooltip.shown and addon.db.tooltipDuration == 5)
+tick(4.9)
+assert(tooltip.shown)
+tick(0.2)
+assert(not tooltip.shown)
+
+durationSlider:SetValue(1)
+hovered = { mapID = 1429, mapType = 3, name = "Elwynn Forest" }
+tick()
+assert(tooltip.shown and addon.db.tooltipDuration == 1)
+tick(1.2)
+assert(not tooltip.shown)
+
 map.focused = false
 tick()
 map.focused = true
 tick()
 assert(tooltip.shown)
-tick(5)
+tick(1.2)
 assert(not tooltip.shown)
 hovered = { mapID = 1433, mapType = 3, name = "Redridge Mountains" }
 tick()
 assert(tooltip.shown)
-tick(5)
+tick(1.2)
 assert(not tooltip.shown)
 map.mapID = 1433
 tick()
 assert(tooltip.shown)
-tick(5)
+tick(1.2)
 assert(not tooltip.shown)
 map.scripts.OnHide(map)
 tick()
@@ -295,5 +413,14 @@ assert(#frames == 2)
 tooltip, updater = frames[1], frames[2]
 tick()
 assert(tooltip.shown and tooltip.line == "Level |cff8080801|r-|cff80808010|r")
+
+-- Reloading options preserves saved choices and fills in missing defaults.
+setProfession(2, false)
+addon.db.professions.FISHING = nil
+frames = {}
+assert(loadfile("Core/Options.lua"))("ZoneLens", addon)
+assert(addon.db.professions.MINING == false and not frames[4]:GetChecked())
+assert(addon.db.professions.FISHING == true and frames[6]:GetChecked())
+assert(addon.db.tooltipDuration == 1)
 
 print("ZoneLens tests passed")

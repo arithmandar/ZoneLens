@@ -140,7 +140,8 @@ local function InitializeMap()
         local lines = {}
         local skills
         for _, profession in ipairs(gathering) do
-            local ranges = profession.ranges(info.mapID, minimum, maximum)
+            local ranges = addon.db.professions[profession.key]
+                and profession.ranges(info.mapID, minimum, maximum)
             if ranges then
                 skills = skills or GetGatheringSkills()
                 lines[#lines + 1] = GatheringLine(addon.L[profession.key], ranges,
@@ -155,7 +156,8 @@ local function InitializeMap()
         if hoveredMapID ~= mapID or hoveredZoneID ~= info.mapID then
             hoveredMapID, hoveredZoneID = mapID, info.mapID
             local mapInfo = C_Map.GetMapInfo(mapID)
-            tooltipDeadline = mapInfo and mapInfo.mapType == Enum.UIMapType.Zone and GetTime() + 2 or nil
+            tooltipDeadline = mapInfo and mapInfo.mapType == Enum.UIMapType.Zone
+                and GetTime() + addon.db.tooltipDuration or nil
         end
         if tooltipDeadline and GetTime() >= tooltipDeadline then
             tooltip:Hide()

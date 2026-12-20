@@ -14,6 +14,11 @@ works while viewing a zone's own map.
 - Colors each level according to its difficulty relative to your character.
 - Shows the Herbalism, Mining, Skinning and Fishing skill needed in each
   zone, colored green or red against your own skills.
+- Lets you show or hide each gathering profession in the options panel;
+  all are enabled by default.
+- Hides tooltips on zone maps after 2 seconds by default. The options panel
+  lets you change this to 1–5 seconds; continent map tooltips stay visible
+  while hovered.
 - Shows the Fishing requirement for capital cities, and notes harder waters
   within a zone.
 - Uses the zone names provided by your game client.
