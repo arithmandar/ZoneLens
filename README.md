@@ -69,8 +69,20 @@ available, no tooltip is shown. When your character knows a profession, each
 value is green if your effective skill (including tool, lure and gear bonuses)
 meets it, and red if it does not.
 
-Riverglades, Shen'dralas and Mount Hyjal have no Herbalism, Mining or Fishing
-data yet. Riverglades still shows Skinning from its level range.
+Shen'dralas and Mount Hyjal have no Herbalism, Mining or Fishing data yet.
+
+Wowhead's guides do not list Riverglades yet, so its values come from community
+data and may change:
+
+- Herbalism and Mining: herbs and veins recorded by
+  [ForeverDB](https://www.foreverdb.app/en/forever/zones/riverglades/gathering),
+  with the skill for each taken from Wowhead's guides below.
+- Fishing: the 225 threshold is listed by
+  [WoW Forever](https://wowforever.info/professions/fishing), which groups
+  Riverglades with zones such as Stranglethorn Vale. The minimum of 130 is the
+  value Wowhead gives for that group.
+
+Sources for the other zones:
 
 - Herbalism: [Wowhead: Herbalism in Forever](https://www.wowhead.com/forever/guide/professions/herbalism/overview-leveling).
 - Mining: [Wowhead: Mining in Forever](https://www.wowhead.com/forever/guide/professions/mining/overview-leveling). Felwood veins come from [ForeverWoW's mining page](https://foreverwow.com/professions/mining/), which lists Wowhead's Forever records.

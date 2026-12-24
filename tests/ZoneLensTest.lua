@@ -305,7 +305,11 @@ assert(tooltip.shown and #tooltip.lines == 1 and tooltip.line == "Fishing 1-75")
 hovered = { mapID = 2548, mapType = 3, name = "Riverglades" }
 tick()
 assert(tooltip.shown and tooltip.title == "Riverglades" and tooltip.line == "Level |cff80808035|r-|cffff000045|r")
-assert(#tooltip.lines == 2 and tooltip.lines[2] == "Skinning 175-225")
+assert(#tooltip.lines == 5)
+assert(tooltip.lines[2] == "Herbalism 85-185")
+assert(tooltip.lines[3] == "Mining 65-175")
+assert(tooltip.lines[4] == "Skinning 175-225")
+assert(tooltip.lines[5] == "Fishing 130-225")
 
 playerLevel = 35
 tick()

@@ -94,6 +94,7 @@ addon.zoneFishing = {
     [1457] = { 1, 75 }, -- Darnassus
     [1458] = { 1, 75 }, -- Undercity
     [2521] = { 1, 25 }, -- Zephras Isle
+    [2548] = { 130, 225 }, -- Riverglades (community data; see README.md)
 }
 
 -- Herbalism skill per zone: { lowest herb, highest herb }.
@@ -138,6 +139,7 @@ addon.zoneHerbalism = {
     [1451] = { 230, 300 }, -- Silithus
     [1452] = { 280, 300 }, -- Winterspring
     [2521] = { 1, 15 }, -- Zephras Isle
+    [2548] = { 85, 185 }, -- Riverglades (Stranglekelp to Khadgar's Whisker)
 }
 
 -- Mining skill per zone: { lowest vein, highest vein }.
@@ -182,4 +184,5 @@ addon.zoneMining = {
     [1452] = { 155, 275 }, -- Winterspring
     [1456] = { 1, 1 }, -- Thunder Bluff
     [2521] = { 1, 1 }, -- Zephras Isle
+    [2548] = { 65, 175 }, -- Riverglades (Tin to Mithril)
 }
