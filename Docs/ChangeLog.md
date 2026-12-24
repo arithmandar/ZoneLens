@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## v1.3.3 - Dec. 24, 2026
 
 - Added Herbalism, Mining and Fishing skill requirements for Riverglades,
   based on community data.
