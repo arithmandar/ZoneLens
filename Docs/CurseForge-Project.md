@@ -41,9 +41,9 @@ line. Shen'dralas and Mount Hyjal are not currently in the fallback table.
   fish no longer get away. Harder waters, such as Jaguero Isle in
   Stranglethorn Vale, follow in parentheses.
 
-Values are based on Wowhead's WoW Forever profession guides. Riverglades,
-Shen'dralas and Mount Hyjal do not have Herbalism, Mining or Fishing data
-yet.
+Values are based on Wowhead's WoW Forever profession guides. Riverglades uses
+community-recorded data and may change. Shen'dralas and Mount Hyjal do not have
+Herbalism, Mining or Fishing data yet.
 
 ## Installation
 

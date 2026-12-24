@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Added Herbalism, Mining and Fishing skill requirements for Riverglades,
+  based on community data.
+
 ## v1.3.2 - Dec. 20, 2026
 
 - Added an option to set the zone tooltip duration from 1 to 5 seconds
